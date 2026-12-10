@@ -2,7 +2,7 @@ import keras
 from keras import layers
 import tensorflow as tf
 import numpy as np
-from source.modules.prototypes import prototypes
+from modules.prototypes import prototypes
 
 
 # 활성화함수 정의
