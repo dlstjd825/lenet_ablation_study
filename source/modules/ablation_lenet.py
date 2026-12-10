@@ -19,7 +19,7 @@ def build_ablation_lenet(
 
     # S2
     if use_maxpool:
-        x = layers.MaxPooling2D(2, strides=2, name="S2")(x)
+        x = layers.AveragePooling2D(2, strides=2, name="S2")(x)
     else:
         x = Subsampling(activation=activation, name="S2")(x)
 
@@ -31,7 +31,7 @@ def build_ablation_lenet(
 
     # S4
     if use_maxpool:
-        x = layers.MaxPooling2D(2, strides=2, name="S4")(x)
+        x = layers.AveragePooling2D(2, strides=2, name="S4")(x)
     else:
         x = Subsampling(activation=activation, name="S4")(x)
 
