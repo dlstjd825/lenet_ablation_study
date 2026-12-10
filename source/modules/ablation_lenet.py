@@ -1,7 +1,7 @@
 import keras
 from keras import layers
-from source.modules.original_lenet import scaled_tanh, Subsampling, PartialConv2D, RBF
-from source.modules.prototypes import prototypes
+from modules.original_lenet import scaled_tanh, Subsampling, PartialConv2D, RBF
+from modules.prototypes import prototypes
 
 
 def build_ablation_lenet(
