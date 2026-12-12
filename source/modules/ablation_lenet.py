@@ -6,7 +6,7 @@ from modules.prototypes import prototypes
 
 def build_ablation_lenet(
     use_relu=False,
-    use_maxpool=False,
+    use_avgpool=False,
     use_full=False,
     use_dense=False
 ):
@@ -18,7 +18,7 @@ def build_ablation_lenet(
     x = layers.Conv2D(6, 5, activation=activation, name="C1")(inputs)
 
     # S2
-    if use_maxpool:
+    if use_avgpool:
         x = layers.AveragePooling2D(2, strides=2, name="S2")(x)
     else:
         x = Subsampling(activation=activation, name="S2")(x)
@@ -30,7 +30,7 @@ def build_ablation_lenet(
         x = PartialConv2D(activation=activation, name="C3")(x)
 
     # S4
-    if use_maxpool:
+    if use_avgpool:
         x = layers.AveragePooling2D(2, strides=2, name="S4")(x)
     else:
         x = Subsampling(activation=activation, name="S4")(x)
